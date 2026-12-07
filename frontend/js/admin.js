@@ -333,6 +333,7 @@ function renderAdminEventsGrid() {
     return;
   }
 
+  const isSuperAdmin = currentAdmin?.role === 'super_admin';
   grid.innerHTML = managedEvents.map(ev => {
     const dateStr = new Date(ev.start_time).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
     const isSelected = ev.id === activeEventId;
@@ -357,6 +358,7 @@ function renderAdminEventsGrid() {
           <button type="button" onclick="toggleEventOpen('${escapeHtml(ev.id)}', ${ev.registration_open ? 'false' : 'true'})" class="px-3 py-1.5 rounded-lg text-xs font-medium ${ev.registration_open ? 'bg-rose-600/20 text-rose-400 border border-rose-800/50' : 'bg-emerald-600/20 text-emerald-400 border border-emerald-800/50'}">
             ${ev.registration_open ? 'Pause' : 'Resume'}
           </button>
+          ${isSuperAdmin ? `<button type="button" onclick="deleteEvent('${escapeHtml(ev.id)}')" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-rose-950/60 hover:bg-rose-900/60 text-rose-400 border border-rose-800/50 transition-colors" title="Delete event"><i class="ph-bold ph-trash"></i></button>` : ''}
         </div>
       </div>
     `;
@@ -375,6 +377,23 @@ window.toggleEventOpen = async function (eventId, nextOpen) {
   const { error } = await supabase.from('events').update({ registration_open: nextOpen }).eq('id', eventId);
   if (error) { showAdminAlert(error.message, 'error'); return; }
   showAdminAlert(`Event registrations ${nextOpen ? 'resumed' : 'paused'}.`, 'success');
+  await loadManagedEvents();
+};
+
+window.deleteEvent = async function (eventId) {
+  if (currentAdmin?.role !== 'super_admin') {
+    showAdminAlert('Only Super Admin can delete events.', 'error');
+    return;
+  }
+  const ev = managedEvents.find(e => e.id === eventId);
+  const title = ev?.title || 'this event';
+  if (!confirm(`Delete "${title}"? This will permanently remove the event along with its teams, registrations, and attendance records.`)) return;
+
+  const { error } = await supabase.from('events').delete().eq('id', eventId);
+  if (error) { showAdminAlert(error.message, 'error'); return; }
+
+  if (activeEventId === eventId) activeEventId = null;
+  showAdminAlert(`Event "${title}" deleted.`, 'info');
   await loadManagedEvents();
 };
 
