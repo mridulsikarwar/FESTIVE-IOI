@@ -505,22 +505,22 @@ function renderEventsGrid() {
     }
 
     return `
-      <div class="solid-card rounded-xl p-4 flex flex-col justify-between space-y-3.5 border border-zinc-200 dark:border-zinc-800 hover:border-indigo-500/40 transition">
-        <div class="space-y-2">
+      <div class="solid-card event-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-4">
+        <div class="space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-indigo-500/15 text-indigo-400 border border-indigo-500/30">${escapeHtml(ev.clubs?.name || 'Club Event')}</span>
-            <span class="px-2 py-0.5 rounded text-[10px] font-mono ${fee > 0 ? 'bg-amber-500/15 text-amber-400 border border-amber-500/30' : 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'}">${fee > 0 ? '₹' + escapeHtml(fee) : 'FREE'}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-500/15 text-indigo-400 border border-indigo-500/30">${escapeHtml(ev.clubs?.name || 'Club Event')}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold ${fee > 0 ? 'bg-amber-500/15 text-amber-400 border border-amber-500/30' : 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'}">${fee > 0 ? '₹' + escapeHtml(fee) : 'FREE'}</span>
           </div>
-          <h3 class="text-sm font-semibold text-zinc-900 dark:text-zinc-100 leading-snug">${escapeHtml(ev.title)}</h3>
-          <p class="text-[11px] text-zinc-500 dark:text-zinc-400 line-clamp-2">${escapeHtml(ev.description || 'Official campus event.')}</p>
+          <h3 class="text-[15px] font-bold text-zinc-900 dark:text-white leading-snug">${escapeHtml(ev.title)}</h3>
+          <p class="text-[11px] text-zinc-500 dark:text-zinc-400 line-clamp-2 leading-relaxed">${escapeHtml(ev.description || 'Official campus event.')}</p>
         </div>
 
-        <div class="space-y-2.5 pt-2 border-t border-zinc-200 dark:border-zinc-800/80">
-          <div class="grid grid-cols-2 gap-1.5 text-[11px] text-zinc-500 dark:text-zinc-400">
-            <div class="flex items-center space-x-1"><i class="ph ph-calendar text-xs"></i><span>${escapeHtml(dateStr)}</span></div>
-            <div class="flex items-center space-x-1"><i class="ph ph-map-pin text-xs"></i><span class="truncate">${escapeHtml(ev.venue || 'Campus')}</span></div>
-            <div class="flex items-center space-x-1"><i class="ph ph-users text-xs"></i><span>${escapeHtml(fmtLabel)}</span></div>
-            <div class="flex items-center space-x-1"><i class="ph ph-ticket text-xs"></i><span>${spotsLeft !== null ? `${spotsLeft} spots left` : `${regCount} registered`}</span></div>
+        <div class="space-y-3 pt-3 border-t border-zinc-200 dark:border-zinc-800/80">
+          <div class="grid grid-cols-2 gap-2 text-[11px] text-zinc-500 dark:text-zinc-400">
+            <div class="flex items-center space-x-1.5"><i class="ph ph-calendar text-xs text-indigo-400"></i><span>${escapeHtml(dateStr)}</span></div>
+            <div class="flex items-center space-x-1.5"><i class="ph ph-map-pin text-xs text-indigo-400"></i><span class="truncate">${escapeHtml(ev.venue || 'Campus')}</span></div>
+            <div class="flex items-center space-x-1.5"><i class="ph ph-users text-xs text-indigo-400"></i><span>${escapeHtml(fmtLabel)}</span></div>
+            <div class="flex items-center space-x-1.5"><i class="ph ph-ticket text-xs text-indigo-400"></i><span>${spotsLeft !== null ? `${spotsLeft} spots left` : `${regCount} registered`}</span></div>
           </div>
           ${actionBtn}
         </div>
