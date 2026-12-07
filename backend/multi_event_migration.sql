@@ -334,6 +334,9 @@ BEGIN
                 RAISE EXCEPTION 'Valid Enrollment ID is required for PW Community.';
             END IF;
         ELSE
+            IF COALESCE((SELECT value FROM public.system_config WHERE key = 'allow_outsider_login'), 'true') = 'false' THEN
+                RAISE EXCEPTION 'Outsider login is currently disabled. Please sign in with your PW IOI (@pwioi.com / @pw.live) account.';
+            END IF;
             NEW.user_type := 'guest';
             NEW.department := 'External Guest';
             NEW.year := 'Guest';

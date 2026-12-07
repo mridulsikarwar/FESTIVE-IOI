@@ -28,6 +28,28 @@ function isDomainAllowed(email) {
   return allowed.some(d => d.toLowerCase().trim() === domain);
 }
 
+async function isOutsiderLoginAllowed() {
+  if (!supabase) return true;
+  try {
+    const { data, error } = await supabase
+      .from('system_config')
+      .select('value')
+      .eq('key', 'allow_outsider_login')
+      .maybeSingle();
+    if (!error && data && data.value === 'false') return false;
+  } catch (e) {}
+  return true;
+}
+
+function showGoogleAuthError(message) {
+  const errBox = document.getElementById('googleAuthError');
+  if (errBox) {
+    errBox.textContent = message;
+    errBox.classList.remove('hidden');
+  }
+  showAlert(message, 'error');
+}
+
 // DOM Elements
 const authSection = document.getElementById('authSection');
 const profileSetupSection = document.getElementById('profileSetupSection');
@@ -204,8 +226,22 @@ function initGoogleGis() {
 }
 
 async function handleAuthenticatedUser(user) {
-  currentAuthUser = user;
   const email = user.email.toLowerCase().trim();
+  if (!isDomainAllowed(email)) {
+    const outsiderAllowed = await isOutsiderLoginAllowed();
+    if (!outsiderAllowed) {
+      await supabase.auth.signOut();
+      currentAuthUser = null;
+      currentProfile = null;
+      updateHeaderUser(null);
+      showSection('auth');
+      showGoogleAuthError('Outsider login is currently disabled. Please sign in with your @pwioi.com or @pw.live Google account.');
+      return;
+    }
+  }
+
+  document.getElementById('googleAuthError')?.classList.add('hidden');
+  currentAuthUser = user;
   const meta = user.user_metadata || {};
   const displayName = meta.full_name || meta.name || email.split('@')[0];
   updateHeaderUser(displayName);

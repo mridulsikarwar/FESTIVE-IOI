@@ -210,7 +210,10 @@ async function verifyAdminAndLoad() {
   if (!alreadyLoaded) {
     await loadClubs();
     await loadManagedEvents();
-    if (adminRow.role === 'super_admin') await loadPresidentsList();
+    if (adminRow.role === 'super_admin') {
+      await loadPresidentsList();
+      await loadPortalSettings();
+    }
     setupRealtimeSubscription();
   }
 }
@@ -711,6 +714,72 @@ window.deleteRegistration = async function (regId) {
   await loadActiveEventRegistrations();
 };
 
+// Super Admin: Portal Access Settings (Outsider Login Toggle)
+let allowOutsiderLogin = true;
+
+function renderOutsiderToggle() {
+  const badge = document.getElementById('outsiderLoginBadge');
+  const btn = document.getElementById('toggleOutsiderLoginBtn');
+  if (badge) {
+    badge.textContent = allowOutsiderLogin ? 'ALLOWED' : 'PW ONLY';
+    badge.className = allowOutsiderLogin
+      ? 'px-2 py-0.5 rounded text-[10px] font-medium bg-emerald-950/60 text-emerald-400 border border-emerald-800/50 whitespace-nowrap'
+      : 'px-2 py-0.5 rounded text-[10px] font-medium bg-rose-950/60 text-rose-400 border border-rose-800/50 whitespace-nowrap';
+  }
+  if (btn) {
+    btn.textContent = allowOutsiderLogin ? 'Disable Outsiders' : 'Allow Outsiders';
+    btn.className = allowOutsiderLogin
+      ? 'px-3 py-1.5 rounded-lg text-xs font-medium bg-rose-600/20 text-rose-400 border border-rose-800/50 hover:bg-rose-600/30 transition-colors'
+      : 'px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-600/20 text-emerald-400 border border-emerald-800/50 hover:bg-emerald-600/30 transition-colors';
+  }
+}
+
+async function loadPortalSettings() {
+  try {
+    const { data, error } = await supabase
+      .from('system_config')
+      .select('value')
+      .eq('key', 'allow_outsider_login')
+      .maybeSingle();
+    if (!error && data) {
+      allowOutsiderLogin = data.value !== 'false';
+    } else {
+      allowOutsiderLogin = true;
+    }
+  } catch (e) {
+    allowOutsiderLogin = true;
+  }
+  renderOutsiderToggle();
+}
+
+async function toggleOutsiderLogin() {
+  if (currentAdmin?.role !== 'super_admin') return;
+  const btn = document.getElementById('toggleOutsiderLoginBtn');
+  if (btn) btn.disabled = true;
+  const nextVal = !allowOutsiderLogin;
+  try {
+    const { error } = await supabase
+      .from('system_config')
+      .upsert(
+        { key: 'allow_outsider_login', value: nextVal ? 'true' : 'false', updated_at: new Date().toISOString() },
+        { onConflict: 'key' }
+      );
+    if (error) throw error;
+    allowOutsiderLogin = nextVal;
+    renderOutsiderToggle();
+    showAdminAlert(
+      nextVal
+        ? 'Outsider login enabled. External Google accounts can now sign in.'
+        : 'Outsider login disabled. Only @pwioi.com and @pw.live accounts can sign in.',
+      nextVal ? 'success' : 'info'
+    );
+  } catch (err) {
+    showAdminAlert(err.message || 'Failed to update portal access setting', 'error');
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
 // Super Admin: Club Presidents Manager
 async function loadPresidentsList() {
   const container = document.getElementById('presidentsList');
@@ -820,6 +889,7 @@ function setupEventListeners() {
   document.getElementById('closeCreateEventModalBtn')?.addEventListener('click', () => document.getElementById('createEventModal').classList.add('hidden'));
   document.getElementById('createEventForm')?.addEventListener('submit', handleCreateEvent);
   document.getElementById('addPresidentForm')?.addEventListener('submit', handleAddPresident);
+  document.getElementById('toggleOutsiderLoginBtn')?.addEventListener('click', toggleOutsiderLogin);
 
   document.getElementById('toggleCameraBtn')?.addEventListener('click', () => isScannerRunning ? stopCamera() : startCamera());
   document.getElementById('manualScanForm')?.addEventListener('submit', async (e) => {
