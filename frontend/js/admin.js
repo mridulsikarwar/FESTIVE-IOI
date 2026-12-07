@@ -1,4 +1,4 @@
-// FESTIVE IOI - Multi-Club Organizer, Event Manager & Gate Scanner Portal
+// Hydrogen - Multi-Club Organizer, Event Manager & Gate Scanner Portal
 
 let currentAdmin = null; // { email, name, role, club_id, clubs }
 let allClubs = [];

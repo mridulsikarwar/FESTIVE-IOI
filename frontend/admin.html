@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Organizer Portal | FESTIVE IOI Events &amp; Gate Control</title>
+  <title>Organizer Portal | Hydrogen Events &amp; Gate Control</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = { darkMode: 'class' };
@@ -25,7 +25,7 @@
   </script>
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-  <link rel="stylesheet" href="./css/styles.css?v=21">
+  <link rel="stylesheet" href="./css/styles.css?v=22">
 </head>
 <body class="flex flex-col min-h-screen">
 
@@ -33,7 +33,7 @@
   <header class="app-header sticky top-0 z-50">
     <div class="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between">
       <div class="flex items-center space-x-2.5">
-        <div class="w-8 h-8 rounded-lg bg-zinc-800 border border-zinc-700/60 flex items-center justify-center text-white">
+        <div class="w-8 h-8 rounded-lg brand-badge flex items-center justify-center">
           <i class="ph-bold ph-shield-check text-sm"></i>
         </div>
         <div>
@@ -71,11 +71,12 @@
   <main class="flex-grow max-w-7xl w-full mx-auto p-4 flex flex-col justify-start">
 
     <!-- ADMIN LOGIN VIEW -->
-    <div id="adminLoginSection" class="w-full max-w-sm mx-auto my-auto solid-card rounded-xl p-6 sm:p-7 text-center">
-      <div class="w-10 h-10 mx-auto mb-3.5 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700/60 flex items-center justify-center text-zinc-700 dark:text-zinc-300 text-lg">
+    <div id="adminLoginSection" class="w-full max-w-sm mx-auto my-auto solid-card rounded-2xl p-6 sm:p-8 text-center">
+      <div class="w-12 h-12 mx-auto mb-4 rounded-xl brand-badge flex items-center justify-center text-xl">
         <i class="ph-bold ph-shield-check"></i>
       </div>
-      <h2 class="text-lg font-semibold text-zinc-900 dark:text-zinc-100 mb-1">Organizer &amp; Club President Login</h2>
+      <span class="inline-block px-2.5 py-0.5 mb-2 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">Hydrogen Admin</span>
+      <h2 class="text-xl font-bold text-zinc-900 dark:text-zinc-100 mb-1.5">Organizer &amp; Club President Login</h2>
       <p class="text-zinc-500 dark:text-zinc-400 text-xs mb-5">Sign in with your authorized Google account to create club events, verify payments, and scan gate passes.</p>
 
       <div class="space-y-3">
@@ -407,7 +408,7 @@
   </main>
 
   <footer class="py-5 text-center text-xs text-zinc-500 border-t border-zinc-200 dark:border-zinc-900 space-y-1">
-    <p>FESTIVE-IOI Organizer Gate &copy; 2026</p>
+    <p>Hydrogen Organizer Gate &copy; 2026</p>
     <p class="text-[11px] text-zinc-600 dark:text-zinc-400">Made by <span class="font-medium text-zinc-800 dark:text-zinc-200">Mridul Sikarwar</span></p>
   </footer>
 

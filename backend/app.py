@@ -71,7 +71,7 @@ def enforce_rate_limit(request: Request, bucket: str, max_requests: int = 20, wi
     q.append(now)
 
 app = FastAPI(
-    title="FESTIVE IOI Cloud Event Management System",
+    title="Hydrogen Cloud Event Management System",
     description="Python Cloud Database backend for Student Registration, Domain Google Auth, and Gate Attendance Scanner",
     version="2.0.0"
 )
@@ -576,7 +576,7 @@ def serve_admin_ui():
 if __name__ == "__main__":
     import uvicorn
     print("="*65)
-    print(f"🚀 FESTIVE IOI Python Cloud App running on http://localhost:{PORT}")
+    print(f"🚀 Hydrogen Python Cloud App running on http://localhost:{PORT}")
     print(f"👨‍🎓 Student Portal: http://localhost:{PORT}")
     print(f"🛡️ Admin Portal:    http://localhost:{PORT}/admin")
     print(f"📚 Swagger API Docs: http://localhost:{PORT}/docs")

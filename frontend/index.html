@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FESTIVE IOI | Campus Events & Ticketing</title>
+  <title>Hydrogen | Campus Events & Ticketing</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = { darkMode: 'class' };
@@ -26,7 +26,7 @@
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <link rel="stylesheet" href="./css/styles.css?v=21">
+  <link rel="stylesheet" href="./css/styles.css?v=22">
 </head>
 <body class="flex flex-col min-h-screen">
 
@@ -34,11 +34,11 @@
   <header class="app-header sticky top-0 z-50">
     <div class="max-w-6xl mx-auto px-4 py-2.5 flex items-center justify-between">
       <div class="flex items-center space-x-2.5">
-        <div class="w-8 h-8 rounded-lg bg-zinc-800 border border-zinc-700/60 flex items-center justify-center text-white">
-          <i class="ph-bold ph-ticket text-sm"></i>
+        <div class="w-8 h-8 rounded-lg brand-badge flex items-center justify-center">
+          <i class="ph-bold ph-atom text-sm"></i>
         </div>
         <div>
-          <h1 class="font-semibold text-sm text-zinc-900 dark:text-zinc-100 leading-tight">FESTIVE IOI</h1>
+          <h1 class="font-semibold text-sm text-zinc-900 dark:text-zinc-100 leading-tight">Hydrogen</h1>
           <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Campus Events &amp; Passes</p>
         </div>
       </div>
@@ -70,11 +70,12 @@
   <main class="flex-grow max-w-6xl w-full mx-auto p-4 flex flex-col">
 
     <!-- STEP 1: GOOGLE SIGN IN -->
-    <div id="authSection" class="w-full max-w-sm mx-auto my-auto solid-card rounded-xl p-6 sm:p-7 text-center">
-      <div class="w-10 h-10 mx-auto mb-3.5 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700/60 flex items-center justify-center text-zinc-700 dark:text-zinc-300 text-lg">
-        <i class="ph-bold ph-user"></i>
+    <div id="authSection" class="w-full max-w-sm mx-auto my-auto solid-card rounded-2xl p-6 sm:p-8 text-center">
+      <div class="w-12 h-12 mx-auto mb-4 rounded-xl brand-badge flex items-center justify-center text-xl">
+        <i class="ph-bold ph-atom"></i>
       </div>
-      <h2 class="text-lg font-semibold text-zinc-900 dark:text-zinc-100 mb-1">Attendee Portal</h2>
+      <span class="inline-block px-2.5 py-0.5 mb-2 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">Hydrogen Portal</span>
+      <h2 class="text-xl font-bold text-zinc-900 dark:text-zinc-100 mb-1.5">Welcome to Hydrogen</h2>
       <p class="text-zinc-500 dark:text-zinc-400 text-xs mb-5">
         Sign in with Google to discover upcoming club events, form teams, and claim your QR passes.
       </p>
@@ -344,7 +345,7 @@
   </main>
 
   <footer class="py-5 text-center text-xs text-zinc-500 border-t border-zinc-200 dark:border-zinc-900 space-y-1">
-    <p>FESTIVE-IOI Event Management System &copy; 2026</p>
+    <p>Hydrogen Event Management System &copy; 2026</p>
     <p class="text-[11px] text-zinc-600 dark:text-zinc-400">Made by <span class="font-medium text-zinc-800 dark:text-zinc-200">Mridul Sikarwar</span></p>
   </footer>
 

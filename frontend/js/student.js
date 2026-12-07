@@ -1,4 +1,4 @@
-// FESTIVE IOI - Multi-Club, Multi-Event & Group Ticketing Student Portal
+// Hydrogen - Multi-Club, Multi-Event & Group Ticketing Student Portal
 
 let currentAuthUser = null;
 let currentProfile = null; // row from public.attendees
@@ -337,7 +337,7 @@ async function handleSavePwProfile(e) {
       .single();
     if (error) throw error;
     currentProfile = data;
-    showAlert('Profile saved! Welcome to FESTIVE IOI Events.', 'success');
+    showAlert('Profile saved! Welcome to Hydrogen Events.', 'success');
     await enterPortal();
   } catch (err) {
     showAlert(getDbErrorMessage(err), 'error');
@@ -366,7 +366,7 @@ async function handleSaveGuestProfile(e) {
       .single();
     if (error) throw error;
     currentProfile = data;
-    showAlert('Profile saved! Welcome to FESTIVE IOI Events.', 'success');
+    showAlert('Profile saved! Welcome to Hydrogen Events.', 'success');
     await enterPortal();
   } catch (err) {
     showAlert(getDbErrorMessage(err), 'error');
